@@ -10,7 +10,6 @@
 
 #include <algorithm>
 
-// utiliser struct Parameters et BulbMournerDSP::SetParam pour ne pas dupliquer les infos ?
 BulbMourner::BulbMourner(const InstanceInfo& info) : iplug::Plugin(info, MakeConfig(BbMr_kNumParams, kNumPresets))
 {
   GetParam(BbMr_kGain)->InitDouble("Gain", 0.3, 0.1, 0.999, 0.001);

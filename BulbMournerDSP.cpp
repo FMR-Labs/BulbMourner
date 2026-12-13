@@ -18,7 +18,6 @@ namespace
   constexpr const char* kParamNames[] = { "gain", "tone", "volume", "filter", "type", "boost",  "footsw"};
 
   // Valeurs initiales de BulbMourner.cpp, normalisées 0..1.
-  // valeurs redondantes avec Parameters dans BulbMournerDPS.h ! Est-ce que l'on peut se passer de l'un ou de l'autres ?
   constexpr float kParamDefaults[] = { 0.3f, 0.666f, 0.5f, 0.5f, 0, 0.5f, 1 };
 
   inline float Clamp01(float val) { return std::clamp(val, 0.0f, 1.0f); }
