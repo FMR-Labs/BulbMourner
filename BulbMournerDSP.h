@@ -25,7 +25,6 @@ enum BbMr_EParams
 enum BbMr_EControlTags
 {
 	BbMr_kCtrlInputLED = 0,
-	BbMr_kCtrlOutputLED,
 	BbMr_kCtrlLED,
 	BbMr_kNumLeds
 };

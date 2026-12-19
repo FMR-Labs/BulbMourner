@@ -14,7 +14,7 @@ using iplug::sample;
 
 namespace
 {
-  // Ordre = EParams du VST3 autonome (hors footswitch). Noms stables : ne jamais les renommer.
+  // Ordre = EParams du VST3 autonome. Noms stables : ne jamais les renommer.
   constexpr const char* kParamNames[] = { "gain", "tone", "volume", "filter", "type", "boost",  "footsw"};
 
   // Valeurs initiales de BulbMourner.cpp, normalisées 0..1.
@@ -153,7 +153,6 @@ void BulbMournerDSP::levelColorLed(int led, float level, float fullScale, float 
 void BulbMournerDSP::ProcessEngine(sample** inputs, sample** outputs, int nFrames, int nChans, const Parameters& params)
 {
   float inputPeak = 0.0f;
-  float outputPeak = 0.0f;
 
   mDrive->Request(params.filter + 3*params.type);
 
@@ -176,19 +175,14 @@ void BulbMournerDSP::ProcessEngine(sample** inputs, sample** outputs, int nFrame
 	    levelColorLed(BbMr_kCtrlInputLED, inputPeak, 4.5f, moins9dB, moins3dB);
 
         const float outDrive = mDrive->Process(c, std::clamp(input, -4.5f, 4.5f), currentGain);
-        const float output = currentVolume * mBoost->Process(c, outDrive, params.boost);
 	    
-        outputPeak = std::max(outputPeak, std::fabs(output));
-	    levelColorLed(BbMr_kCtrlOutputLED, outputPeak, 2.0f, moins9dB, moins3dB);
-
-	  	outputs[c][s] = output;
+	  	outputs[c][s] = currentVolume * mBoost->Process(c, outDrive, params.boost);
 	  }
       else
       {
         outputs[c][s] = inputs[c][s];
         SetLed(BbMr_kCtrlLED, LedVerte, 0.0f, 0);
         SetLed(BbMr_kCtrlInputLED, LedVerte, 0.0f, 0);
-        SetLed(BbMr_kCtrlOutputLED, LedVerte, 0.0f, 0);
       }
     }
   }

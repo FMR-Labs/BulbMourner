@@ -71,7 +71,6 @@ void BulbMournerGUI::Build(iplug::igraphics::IGraphics* pGraphics, float x, floa
 
 	pGraphics->AttachControl(new IBKnobControl(gainKnob, knobBitmap, slot + BbMr_kGain));
 	pGraphics->AttachControl(new IBKnobControl(toneKnob, knobBitmap, slot + BbMr_kTone));
-//	if( displayLed )	pGraphics->AttachControl(new ILEDControl(volumeLed, LedVerte), slot + BbMr_kCtrlOutputLED + kNumStartLED);
 	pGraphics->AttachControl(new IBKnobControl(volumeKnob, knobBitmap, slot + BbMr_kVolume));
 
 	pGraphics->AttachControl(new IBKnobControl(filterSwitch, switchBitmap, slot + BbMr_kFilter));
