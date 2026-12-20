@@ -52,7 +52,7 @@ Host (any fs, 1-2 ch)
 
 | Indicator | Measured | Green | Orange | Red |
 |---|---|---|---|---|
-| Input LED | Level after PreGain | below -9 dB | below -3 dB | above |
+| Input LED | Input level | below -9 dB | below -3 dB | above |
 
 Input LED thresholds are relative to a 4.5 full scale.
 
@@ -76,7 +76,7 @@ This repository contains the **iPlug2 wrapper and UI** of Neural Preamp: plugin 
 | `BulbMournerDSP.h / .cpp` | Plugin audio callback |
 | `BulbMournerGUI.h / .cpp` | Plugin UI |
 | `config.h` | iPlug2 plugin configuration (IDs, channels, UI size, resources) |
-| `CMakeLists.txt` | iPlug2 CMake project (VST3 target) |
+| `CMakeLists.txt` | iPlug2 CMake project (VST3, CLAP and AU target) |
 | `resources/` | Windows resources (`main.rc`, `resource.h`); images are not included |
 
 ### Building the wrapper structure (reference only)
